@@ -1,8 +1,11 @@
 import axios from 'axios';
 
+// Get the API base URL from environment variables, fallback to localhost for development
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000';
+
 // Create a new Axios instance
 const apiClient = axios.create({
-  baseURL: 'http://127.0.0.1:8000/api/', // Your Django backend URL
+  baseURL: `${API_BASE_URL}/api/`, // Your Django backend URL
 });
 
 // Use an interceptor to add the JWT token to every request

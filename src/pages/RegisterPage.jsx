@@ -4,6 +4,9 @@ import { toast } from 'react-toastify';
 import axios from 'axios';
 import LoadingSpinner from '../components/LoadingSpinner';
 
+// Get the API base URL from environment variables
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000';
+
 const RegisterPage = () => {
   const [formData, setFormData] = useState({
     fullName: '',
@@ -40,7 +43,7 @@ const RegisterPage = () => {
     };
 
     try {
-      await axios.post('http://127.0.0.1:8000/api/register/', payload);
+      await axios.post(`${API_BASE_URL}/api/register/`, payload);
       toast.success('Registration successful! Redirecting to login...');
       // Redirect to login page after 2 seconds
       setTimeout(() => {

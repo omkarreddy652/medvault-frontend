@@ -5,6 +5,9 @@ import axios from 'axios';
 import { jwtDecode } from 'jwt-decode'; // We need a library to decode the token
 import LoadingSpinner from '../components/LoadingSpinner';
 
+// Get the API base URL from environment variables
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000';
+
 const LoginPage = () => {
   const [formData, setFormData] = useState({ email: '', password: '' });
   const [isLoading, setIsLoading] = useState(false);
@@ -19,7 +22,7 @@ const LoginPage = () => {
     setIsLoading(true);
 
     try {
-      const response = await axios.post('http://127.0.0.1:8000/api/login/', formData);
+      const response = await axios.post(`${API_BASE_URL}/api/login/`, formData);
       const { access, refresh } = response.data;
 
       // Save tokens to localStorage
